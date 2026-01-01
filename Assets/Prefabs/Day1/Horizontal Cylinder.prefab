@@ -8,9 +8,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2074594492872993020, guid: 0f41e5cdac211f34698f0140b0925882, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b1fb3c6feb0d74b4f94e6d813a44f0d0, type: 2}
     - target: {fileID: 4821245334691398855, guid: 0f41e5cdac211f34698f0140b0925882, type: 3}
       propertyPath: m_Name
-      value: Cylinder Variant
+      value: Horizontal Cylinder
       objectReference: {fileID: 0}
     - target: {fileID: 7510712241656715390, guid: 0f41e5cdac211f34698f0140b0925882, type: 3}
       propertyPath: m_LocalScale.y
