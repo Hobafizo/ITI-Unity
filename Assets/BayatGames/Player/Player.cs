@@ -1,8 +1,11 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class Player : MonoBehaviour
 {
+    private Vector3 spawnPosition = new Vector3(-46.93f, -0.27f, 0);
+
     [SerializeField]
     private Animator animator;
 
@@ -12,8 +15,12 @@ public class Player : MonoBehaviour
     [SerializeField]
     private GroundCheck groundCheck;
 
-    private const float runSpeed = 3.0f;
-    private const float jumpSpeed = 120.0f;
+    public float runSpeed = 3.0f;
+    public float jumpSpeed = 120.0f;
+    public float bulletSpeed = 5.0f;
+
+    private int score = 0;
+    private int health = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -31,6 +38,7 @@ public class Player : MonoBehaviour
 
         Move();
         Jump();
+        Respawn();
     }
 
     void Move()
@@ -69,5 +77,24 @@ public class Player : MonoBehaviour
 
         //rigidBody.AddForce(Vector2.up * jumpSpeed);
         rigidBody.totalForce = new Vector2(rigidBody.totalForce.x, (dir > 0 ? 1 : -1) * jumpSpeed);
+    }
+
+    void Respawn()
+    {
+        if (transform.position.y > -10)
+            return;
+
+        transform.position = spawnPosition;
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Coin"))
+        {
+            score++;
+            collision.gameObject.SetActive(false);
+
+            Debug.Log(string.Format("Score: {0}", score));
+        }
     }
 }
