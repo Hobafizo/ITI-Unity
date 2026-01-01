@@ -4363,6 +4363,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2028068963177575552, guid: 843ae58440869df4697f51d0b6f560d2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -445697228, guid: 9ccd8d5de8d5bbd4b827fb2881e498f1, type: 3}
+    - target: {fileID: 2028068963177575552, guid: 843ae58440869df4697f51d0b6f560d2, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2856096817712277734, guid: 843ae58440869df4697f51d0b6f560d2, type: 3}
       propertyPath: m_Name
       value: Coin

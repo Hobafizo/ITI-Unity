@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CoinScript : MonoBehaviour
 {
-    public float FlipInterval = 5;
+    public float FlipInterval = 1;
     private float FlipTime;
 
     [SerializeField]
@@ -10,7 +10,7 @@ public class CoinScript : MonoBehaviour
 
     void Start()
     {
-        FlipTime = FlipInterval - 1;
+        FlipTime = FlipInterval - 0.1f;
     }
 
     // Update is called once per frame
