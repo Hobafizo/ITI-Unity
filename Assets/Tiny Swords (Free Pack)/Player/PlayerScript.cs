@@ -1,7 +1,4 @@
-using UnityEditor.PackageManager;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 public class PlayerScript : MonoBehaviour
 {
