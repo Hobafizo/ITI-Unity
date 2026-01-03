@@ -1,12 +1,13 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class BulletScript : MonoBehaviour
 {
+    public int Damage = 20;
     public float bulletSpeed = 3.0f;
     private Rigidbody2D rigidBody;
     private Animator animator;
-    private bool toRemove = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,43 +18,37 @@ public class BulletScript : MonoBehaviour
         if (rigidBody == null)
             rigidBody = gameObject.AddComponent<Rigidbody2D>();
 
-        rigidBody.linearVelocityX = bulletSpeed;
-    }
-
-    void Update()
-    {
-        if (toRemove && IsPlaying("Idle"))
-        {
-            //Destroy(gameObject);
-        }
-    }
-
-    bool IsPlaying(string stateName, int layer = 0)
-    {
-        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(layer);
-        return state.IsName(stateName);
+        rigidBody.linearVelocityX = transform.localScale.x > 0 ? bulletSpeed : -bulletSpeed;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        bool remove = false;
+        if (
+            collision.gameObject.layer != LayerMask.NameToLayer("Ground")
+            && !collision.CompareTag("Monster")
+        )
+            return;
 
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Ground"))
+        rigidBody.bodyType = RigidbodyType2D.Static;
+        animator.SetTrigger("Hit");
+
+        if (collision.CompareTag("Monster"))
         {
-            remove = true;
-        }
+            MonsterScript monster = collision.gameObject.GetComponent<MonsterScript>();
+            if (monster != null && monster.MaxHealth > 0)
+            {
+                monster.Health = Math.Clamp(monster.Health - Damage, 0, monster.MaxHealth);
 
-        else if (collision.CompareTag("Monster"))
-        {
-            remove = true;
-        }
+                Debug.Log(string.Format("Monster Health: {0}", monster.Health));
 
-        if (remove && !toRemove)
-        {
-            rigidBody.linearVelocityX = 0;
-            animator.SetTrigger("Hit");
-
-            toRemove = true;
+                if (monster.Health <= 0)
+                    monster.gameObject.SetActive(false);
+            }
         }
+    }
+
+    public void OnHitFinished()
+    {
+        Destroy(gameObject);
     }
 }

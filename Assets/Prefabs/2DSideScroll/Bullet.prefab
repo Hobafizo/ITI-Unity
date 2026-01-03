@@ -202,5 +202,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1c3e03336962654ab8e814383506a0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  bulletObject: {fileID: 4234030891711379738}
-  playerObject: {fileID: 0}
+  bulletSpeed: 3.2

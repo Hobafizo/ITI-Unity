@@ -206,6 +206,10 @@ MonoBehaviour:
   animator: {fileID: 5936396072997916488}
   rigidBody: {fileID: 6314382580772247098}
   groundCheck: {fileID: 2738762520284389512}
+  runSpeed: 3
+  jumpSpeed: 5
+  bulletPrefab: {fileID: 4234030891711379738, guid: 6c1a73ab10da23b4fa1f08b6e3ccfec2, type: 3}
+  shootDelay: 0.5
 --- !u!1 &8258296782548970861
 GameObject:
   m_ObjectHideFlags: 0
