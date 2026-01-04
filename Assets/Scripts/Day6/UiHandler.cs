@@ -9,6 +9,7 @@ public class UiHandler : MonoBehaviour
     public Toggle toggle;
     public RawImage videoRenderer;
     public VideoPlayer videoPlayer;
+    public GameObject inventory;
 
     void Start()
     {
@@ -51,5 +52,14 @@ public class UiHandler : MonoBehaviour
         
         videoRenderer.gameObject.SetActive(true);
         videoPlayer.Play();
+    }
+
+    public void OnInventoryToggle()
+    {
+        if (inventory == null)
+            return;
+
+        bool isActive = inventory.activeInHierarchy;
+        inventory.SetActive(!isActive);
     }
 }
