@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/2D_Side_Scroll.unity
     guid: 8ca8041c814c10644bbcb6059c020776
+  - enabled: 1
+    path: Assets/Scenes/Side Scroll Menu.unity
+    guid: b4ce553582bd294458814a2daae588f0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
