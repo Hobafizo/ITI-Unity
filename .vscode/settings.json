@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "ITI-Unity.slnx"
+    "dotnet.defaultSolution": "3D Starter.slnx"
 }
